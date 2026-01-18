@@ -1,0 +1,67 @@
+Quiz
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Voice Quiz</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 20px; }
+  h1, h2 { text-align: center; }
+  .quiz-container { max-width: 700px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; }
+  .question { margin-bottom: 20px; }
+  label { display: block; margin: 5px 0; }
+  button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #45a049; }
+  #result { margin-top: 20px; padding: 15px; border-radius: 10px; background: #e3f2fd; }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <h1>Find Your Voice Quiz</h1>
+  <div id="quiz"></div>
+  <button id="submit">See Your Voice</button>
+  <div id="result"></div>
+</div>
+
+<script>
+// Questions array
+const questions = [
+  {q: "A project is behind schedule. What’s your first instinct?", options: ["A) Clarify goals", "B) Inspire the team", "C) Analyze cause", "D) Ask how they feel", "E) Take action myself"], values:["A","B","C","D","E"]},
+  {q: "When making a tough decision, you…", options:["A) Decide quickly","B) Share vision","C) Gather data","D) Consult team","E) Solve hands-on"], values:["A","B","C","D","E"]},
+  {q: "When giving instructions, you tend to…", options:["A) Be precise","B) Explain purpose","C) Detail process","D) Use stories","E) Show how"], values:["A","B","C","D","E"]},
+  {q: "A teammate isn’t delivering. You…", options:["A) Set expectations","B) Motivate","C) Analyze process","D) Offer support","E) Step in to help"], values:["A","B","C","D","E"]},
+  {q: "When deadlines are tight, you…", options:["A) Reprioritize","B) Inspire urgency","C) Analyze resources","D) Encourage team","E) Take tasks yourself"], values:["A","B","C","D","E"]}
+  // You can add all 25 questions here in the same format
+];
+
+// Build the quiz
+const quizDiv = document.getElementById("quiz");
+questions.forEach((q,i)=>{
+  const div = document.createElement("div");
+  div.classList.add("question");
+  div.innerHTML = `<h3>Q${i+1}: ${q.q}</h3>` + q.options.map((opt,j)=>`<label><input type="radio" name="q${i}" value="${q.values[j]}"> ${opt}</label>`).join("");
+  quizDiv.appendChild(div);
+});
+
+// Calculate results
+document.getElementById("submit").addEventListener("click",()=>{
+  const counts = {A:0,B:0,C:0,D:0,E:0};
+  questions.forEach((q,i)=>{
+    const selected = document.querySelector(`input[name=q${i}]:checked`);
+    if(selected){ counts[selected.value]++; }
+  });
+  let max = Object.keys(counts).reduce((a,b)=>counts[a]>=counts[b]?a:b);
+  const profile = {
+    A:"Clarity-Driven Executor: Direct, goal-focused, sets expectations, solves confusion.",
+    B:"Inspirational Visionary: Motivates, rallies the team, communicates the 'why'.",
+    C:"Analytical Stabilizer: Cautious, methodical, relies on data and logic.",
+    D:"Empathetic Collaborator: Supportive, team-focused, values emotional alignment.",
+    E:"Hands-On Problem Solver: Takes action, leads by example, prioritizes results."
+  };
+  document.getElementById("result").innerHTML = `<h2>Your Voice: ${max}</h2><p>${profile[max]}</p>`;
+});
+</script>
+</body>
+</html>
